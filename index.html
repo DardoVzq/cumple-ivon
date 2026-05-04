@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Invitación Cumpleaños</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Playfair+Display&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+html, body{
+overflow-x:hidden;
+}
+
+body{
+font-family:'Playfair Display', serif;
+color:white;
+background:#5a0000;
+}
+
+/* SECCIONES */
+section{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:40px;
+position:relative;
+overflow:hidden;
+}
+
+/* DEGRADADOS */
+.portada{
+background:linear-gradient(135deg,#eb0505c4,#d4a508,#eb0505c4);
+}
+
+.info{
+background:linear-gradient(135deg,#d4af37,#a00000,#b61313);
+}
+
+/* BRILLO */
+section::before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:radial-gradient(circle at top, rgba(255,215,0,0.15), transparent 70%);
+z-index:1;
+}
+
+/* OVERLAY */
+.overlay{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.25);
+z-index:1;
+}
+
+/* LUCES */
+.luces{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+overflow:hidden;
+z-index:1;
+pointer-events:none;
+}
+
+.luz{
+position:absolute;
+width:8px;
+height:8px;
+background:rgba(255,215,0,0.8);
+border-radius:50%;
+box-shadow:0 0 10px rgba(255,215,0,0.8);
+animation:flotar linear infinite;
+}
+
+@keyframes flotar{
+0%{
+transform:translateY(100vh) scale(0.5);
+opacity:0;
+}
+10%{opacity:1;}
+100%{
+transform:translateY(-10vh) scale(1);
+opacity:0;
+}
+}
+
+/* CONTENIDO */
+.content{
+position:relative;
+z-index:2;
+max-width:800px;
+}
+
+/* TEXTOS */
+h1{
+font-family:'Cinzel', serif;
+font-size:3.5rem;
+color:#FFD700;
+}
+
+h2{
+margin:15px 0;
+}
+
+p{
+margin:10px 0;
+}
+
+/* CONTADOR */
+.contador{
+display:flex;
+gap:15px;
+margin:30px 0;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.caja{
+background:#FFD700;
+color:#8B0000;
+padding:15px;
+border-radius:12px;
+min-width:80px;
+box-shadow:0 0 10px rgba(255,215,0,0.5);
+transition:0.3s;
+}
+
+
+.caja:hover{
+transform:translateY(-5px);
+}
+
+.numero{
+font-size:1.5rem;
+font-weight:bold;
+}
+
+/* LINEA */
+.linea{
+width:120px;
+height:2px;
+background:linear-gradient(to right, transparent, #FFD700, transparent);
+margin:20px auto 30px auto;
+}
+
+/* BOTÓN */
+.boton{
+margin-top:30px;
+padding:12px 25px;
+background:#FFD700;
+color:#8B0000;
+text-decoration:none;
+border-radius:30px;
+transition:0.3s;
+font-weight:bold;
+}
+
+.boton:hover{
+background:white;
+transform:scale(1.05);
+}
+
+/* ANIMACIÓN */
+.fade{
+opacity:0;
+transform:translateY(40px);
+transition:1s;
+}
+
+.visible{
+opacity:1;
+transform:translateY(0);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PORTADA -->
+<section class="portada">
+<div class="overlay"></div>
+<div class="luces"></div>
+
+<div class="content fade">
+<h2>🎈 Te invito a mi cumpleaños 🎈</h2>
+<h1>Ivon Martinez López</h1>
+<p>No faltes, será un día muy especial 🎉</p>
+
+<div class="contador">
+<div class="caja"><div class="numero" id="dias">00</div><div>DÍAS</div></div>
+<div class="caja"><div class="numero" id="horas">00</div><div>HRS</div></div>
+<div class="caja"><div class="numero" id="minutos">00</div><div>MIN</div></div>
+<div class="caja"><div class="numero" id="segundos">00</div><div>SEG</div></div>
+</div>
+
+</div>
+</section>
+
+<!-- INFO -->
+<section class="info">
+<div class="overlay"></div>
+<div class="luces"></div>
+
+<div class="content fade">
+
+<h1>🎉 Detalles 🎉</h1>
+<div class="linea"></div>
+
+<h2>📅 09 de Mayo 2026</h2>
+<h2>⏰ 03:00 PM</h2>
+<h2>📍 Área Cocodrilo</h2>
+<br>
+<a class="boton" href="https://maps.google.com" target="_blank">
+Ver ubicación
+</a>
+
+<p style="margin-top:30px; font-size:1.2rem;">
+✨ ¡Te esperamos! ✨
+</p>
+
+</div>
+</section>
+
+<script>
+
+/* CONTADOR */
+const fechaEvento = new Date("May 09, 2026 15:00:00").getTime();
+
+setInterval(() => {
+const ahora = new Date().getTime();
+const diferencia = fechaEvento - ahora;
+
+document.getElementById("dias").innerHTML = Math.floor(diferencia / (1000*60*60*24));
+document.getElementById("horas").innerHTML = Math.floor((diferencia % (1000*60*60*24)) / (1000*60*60));
+document.getElementById("minutos").innerHTML = Math.floor((diferencia % (1000*60*60)) / (1000*60));
+document.getElementById("segundos").innerHTML = Math.floor((diferencia % (1000*60)) / 1000);
+
+},1000);
+
+/* ANIMACIÓN */
+const faders = document.querySelectorAll(".fade");
+
+const observer = new IntersectionObserver(entries => {
+entries.forEach(entry => {
+if(entry.isIntersecting){
+entry.target.classList.add("visible");
+}
+});
+});
+
+faders.forEach(el => observer.observe(el));
+
+/* GENERAR LUCES */
+const contenedores = document.querySelectorAll(".luces");
+
+contenedores.forEach(container => {
+for(let i = 0; i < 25; i++){
+let luz = document.createElement("div");
+luz.classList.add("luz");
+
+luz.style.left = Math.random() * 100 + "vw";
+luz.style.animationDuration = (5 + Math.random() * 5) + "s";
+luz.style.animationDelay = Math.random() * 5 + "s";
+luz.style.opacity = Math.random();
+
+container.appendChild(luz);
+}
+});
+
+</script>
+
+</body>
+</html>
